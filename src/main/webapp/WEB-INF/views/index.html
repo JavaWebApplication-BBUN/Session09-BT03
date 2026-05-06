@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Giao diện RikkeiMall</title>
+</head>
+<body th:style="${currentTheme == 'dark' ? 'background-color: #333; color: white;' : 'background-color: white; color: black;'}">
+
+<h1>Chào mừng đến với RikkeiMall</h1>
+
+<h3>Giao diện hiện tại đang là: <span th:text="${currentTheme}"></span></h3>
+
+<hr>
+
+<form th:action="@{/change-theme}" method="post">
+    <label>Chọn chế độ hiển thị:</label>
+    <select name="theme">
+        <option value="light" th:selected="${currentTheme == 'light'}">Sáng (Light Mode)</option>
+        <option value="dark" th:selected="${currentTheme == 'dark'}">Tối (Dark Mode)</option>
+    </select>
+    <button type="submit">Lưu thiết lập</button>
+</form>
+
+</body>
+</html>
